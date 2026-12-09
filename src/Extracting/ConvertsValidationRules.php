@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Ipsocode\Scribe\Extracting;
 
-use Hypervel\Support\Carbon;
+use Hypervel\Support\CarbonImmutable;
 use Hypervel\Support\Str;
 use Ipsocode\Scribe\Exceptions\CouldntProcessValidationRule;
 use Ipsocode\Scribe\Tools\WritingUtils as w;
@@ -161,9 +161,9 @@ trait ConvertsValidationRules
                 case 'date':
                     $parameterData['type'] = 'string';
                     $parameterData['description'] .= ' ' . $this->getDescription($rule);
-                    // Carbon::now() honors Carbon::setTestNow(), so a consumer that
+                    // CarbonImmutable::now() honors Carbon::setTestNow(), so a consumer that
                     // freezes the clock while generating docs gets a stable example.
-                    $parameterData['setter'] = fn () => Carbon::now()->format('Y-m-d\TH:i:s');
+                    $parameterData['setter'] = fn () => CarbonImmutable::now()->format('Y-m-d\TH:i:s');
 
                     break;
                 case 'date_format':
@@ -171,7 +171,7 @@ trait ConvertsValidationRules
                     // The validator's message ("must match the format Y-m-d") doesn't say the value is a date.
                     $parameterData['description'] .= " Must be a valid date in the format <code>{$ruleArguments[0]}</code>.";
                     $parameterData['setter'] = function () use ($ruleArguments) {
-                        return Carbon::now()->format($ruleArguments[0]);
+                        return CarbonImmutable::now()->format($ruleArguments[0]);
                     };
 
                     break;
@@ -181,17 +181,17 @@ trait ConvertsValidationRules
                     $parameterData['description'] .= ' ' . $this->getDescription($rule, [':date' => "<code>{$ruleArguments[0]}</code>"]);
                     // When the argument names another field, the example range starts at now.
                     // The example is always Y-m-d; a date_format rule does not change it.
-                    $startDate = array_key_exists($ruleArguments[0], $allParameters) ? Carbon::now() : $ruleArguments[0];
-                    $parameterData['setter'] = fn () => $this->getFaker()->dateTimeBetween($startDate, Carbon::now()->addYears(100))->format('Y-m-d');
+                    $startDate = array_key_exists($ruleArguments[0], $allParameters) ? CarbonImmutable::now()->toDateTime() : $ruleArguments[0];
+                    $parameterData['setter'] = fn () => $this->getFaker()->dateTimeBetween($startDate, CarbonImmutable::now()->addYears(100)->toDateTime())->format('Y-m-d');
 
                     break;
                 case 'before':
                 case 'before_or_equal':
                     $parameterData['type'] = 'string';
                     // The argument is a date or another field's name; for a field, the example range ends at now.
-                    $endDate = array_key_exists($ruleArguments[0], $allParameters) ? Carbon::now() : $ruleArguments[0];
+                    $endDate = array_key_exists($ruleArguments[0], $allParameters) ? CarbonImmutable::now()->toDateTime() : $ruleArguments[0];
                     $parameterData['description'] .= ' ' . $this->getDescription($rule, [':date' => "<code>{$ruleArguments[0]}</code>"]);
-                    $parameterData['setter'] = fn () => $this->getFaker()->dateTimeBetween(Carbon::now()->subYears(30), $endDate)->format('Y-m-d');
+                    $parameterData['setter'] = fn () => $this->getFaker()->dateTimeBetween(CarbonImmutable::now()->subYears(30)->toDateTime(), $endDate)->format('Y-m-d');
 
                     break;
                 case 'starts_with':

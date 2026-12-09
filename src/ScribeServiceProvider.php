@@ -31,7 +31,7 @@ class ScribeServiceProvider extends ServiceProvider
         // config change before the first resolution is honored.
         $this->app->bind(
             RouteMatcherInterface::class,
-            fn () => $this->app->make(config('scribe.routeMatcher', RouteMatcher::class))
+            fn () => $this->app->make(config()->string('scribe.routeMatcher', RouteMatcher::class))
         );
     }
 
@@ -85,6 +85,7 @@ class ScribeServiceProvider extends ServiceProvider
 
             AboutCommand::add('Scribe', fn () => [
                 'Version' => Scribe::version(),
+                // @phpstan-ignore hypervel.untypedConfigRead (cast to a type name)
                 'Output Type' => (string) config('scribe.type', 'hypervel'),
             ]);
         }
@@ -97,8 +98,10 @@ class ScribeServiceProvider extends ServiceProvider
      */
     protected function bootRoutes(): void
     {
+        // @phpstan-ignore hypervel.untypedConfigRead (cast to a type name)
         $type = (string) config('scribe.type', 'hypervel');
 
+        // @phpstan-ignore hypervel.untypedConfigRead (any truthy value counts)
         if (Str::endsWith($type, 'hypervel') && config('scribe.hypervel.add_routes', true)) {
             $this->loadRoutesFrom(__DIR__ . '/../routes/hypervel.php');
         }
@@ -136,14 +139,15 @@ class ScribeServiceProvider extends ServiceProvider
             return;
         }
 
+        // @phpstan-ignore hypervel.untypedConfigRead (blank() judges any value)
         if (blank($config->get('scribe.mcp.sandbox.base_url'))) {
             throw UnsafeMcpSandbox::missingBaseUrl();
         }
 
         $production = array_map($this->origin(...), array_filter([
-            $config->get('app.url'),
-            $config->get('scribe.base_url'),
-            $config->get('scribe.try_it_out.base_url'),
+            $config->nullableString('app.url', null),
+            $config->nullableString('scribe.base_url', null),
+            $config->nullableString('scribe.try_it_out.base_url', null),
         ]));
 
         if ($this->app->isProduction() && in_array($this->origin($sandbox->baseUrl()), $production, true)) {

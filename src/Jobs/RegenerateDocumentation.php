@@ -9,7 +9,7 @@ use Hypervel\Contracts\Console\Kernel;
 use Hypervel\Contracts\Queue\ShouldQueue;
 use Hypervel\Foundation\Queue\Queueable;
 use Hypervel\Queue\Middleware\WithoutOverlapping;
-use Hypervel\Support\Carbon;
+use Hypervel\Support\CarbonImmutable;
 use RuntimeException;
 
 /**
@@ -28,6 +28,7 @@ class RegenerateDocumentation implements ShouldQueue
      * Fail on the first exception the command throws. Being released because
      * another run holds the lock is not an exception, and does not count.
      */
+    // @phpstan-ignore hypervel.legacyQueueProperty (the public property is part of the job's surface, which callers read)
     public int $maxExceptions = 1;
 
     /**
@@ -40,6 +41,7 @@ class RegenerateDocumentation implements ShouldQueue
      * minute, so the worker's default `--timeout` of 60 seconds would kill the
      * worker mid-run and leave the lock held. Never longer than the lock.
      */
+    // @phpstan-ignore hypervel.legacyQueueProperty (the public property is part of the job's surface, which callers read)
     public int $timeout = self::LOCK_EXPIRES_AFTER;
 
     public function __construct(
@@ -70,7 +72,7 @@ class RegenerateDocumentation implements ShouldQueue
      */
     public function retryUntil(): DateTimeInterface
     {
-        return Carbon::now()->addHour();
+        return CarbonImmutable::now()->addHour();
     }
 
     public function handle(Kernel $kernel): void

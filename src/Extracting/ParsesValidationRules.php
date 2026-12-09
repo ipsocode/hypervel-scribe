@@ -221,7 +221,7 @@ trait ParsesValidationRules
             }
 
             return [$paramName => $val];
-        })->toArray();
+        })->all();
 
         return $normalisedRules;
     }

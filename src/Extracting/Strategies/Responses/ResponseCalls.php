@@ -216,7 +216,7 @@ class ResponseCalls extends Strategy
         $cookies = $settings['cookies'] ?? [];
 
         // Response calls always go to the current app URL.
-        $rootUrl = config('app.url');
+        $rootUrl = config()->nullableString('app.url', null);
 
         // Built as a Symfony request and then promoted, the way the framework's
         // own test client does it: `Request::createFromBase()` is what aliases
@@ -417,6 +417,7 @@ class ResponseCalls extends Strategy
         }
 
         foreach ($config as $name => $value) {
+            // @phpstan-ignore hypervel.untypedConfigRead (any value is saved, to be restored afterwards)
             $this->previousConfigs[$name] = Config::get($name);
             Config::set([$name => $value]);
         }

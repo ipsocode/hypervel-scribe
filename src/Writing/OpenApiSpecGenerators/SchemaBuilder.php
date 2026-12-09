@@ -112,7 +112,7 @@ final class SchemaBuilder
                 'properties' => $this->objectIfEmpty(collect($field->__fields)->mapWithKeys(function ($subfield, $subfieldName) {
                     return [$subfieldName => ($this->generateFieldData)($subfield)];
                 })->all()),
-                'required' => collect($field->__fields)->filter(fn ($f) => $f['required'])->keys()->toArray(),
+                'required' => collect($field->__fields)->filter(fn ($f) => $f['required'])->keys()->all(),
             ];
             ($this->applyNullable)($data, $field->nullable);
             // The spec doesn't allow an empty `required` array.
@@ -189,7 +189,7 @@ final class SchemaBuilder
             if ($typeOfEachItem === 'object') {
                 $schema['items']['properties'] = collect((array) $sample)->mapWithKeys(function ($v, $k) use ($endpoint, $path) {
                     return [$k => ($this->generateSchemaForResponseValue)($v, $endpoint, "{$path}.{$k}")];
-                })->toArray();
+                })->all();
 
                 $required = $this->requiredResponseFields(
                     $endpoint,
@@ -303,7 +303,7 @@ final class SchemaBuilder
                     // The first item stands in for every item.
                     $properties = collect((array) $decoded[0])->mapWithKeys(function ($value, $key) use ($endpoint) {
                         return [$key => ($this->generateSchemaForResponseValue)($value, $endpoint, $key)];
-                    })->toArray();
+                    })->all();
 
                     $requiredFields = $this->requiredResponseFields($endpoint, array_keys($properties));
 
@@ -342,7 +342,7 @@ final class SchemaBuilder
             default: // 'object': json_decode() yields no other type, and null has returned above
                 $properties = collect((array) $decoded)->mapWithKeys(function ($value, $key) use ($endpoint) {
                     return [$key => ($this->generateSchemaForResponseValue)($value, $endpoint, $key)];
-                })->toArray();
+                })->all();
                 $required = $this->requiredResponseFields($endpoint, array_keys($properties));
 
                 $data = [

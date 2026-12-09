@@ -40,7 +40,7 @@ class GetFromResponseFieldAttribute extends PhpAttributeStrategy
 
         return collect($apiResourceAttributes)
             ->flatMap(fn (ReflectionAttribute $attribute) => $this->extractFieldsFromApiResource($attribute, $endpointData))
-            ->toArray();
+            ->all();
     }
 
     /**
@@ -63,7 +63,7 @@ class GetFromResponseFieldAttribute extends PhpAttributeStrategy
                 }
 
                 return [$data['name'] => $data];
-            })->toArray();
+            })->all();
     }
 
     /**
@@ -86,6 +86,6 @@ class GetFromResponseFieldAttribute extends PhpAttributeStrategy
                 $data['type'] = ResponseFieldTools::inferTypeOfResponseField($data, $endpointData);
 
                 return [$data['name'] => $data];
-            })->toArray();
+            })->all();
     }
 }

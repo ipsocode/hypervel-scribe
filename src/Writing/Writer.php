@@ -477,7 +477,7 @@ class Writer
             return null;
         }
 
-        return config(
+        return config()->string(
             'view.paths.0',
             function_exists('base_path') ? base_path('resources/views') : 'resources/views'
         ) . '/' . $this->paths->outputPath();
