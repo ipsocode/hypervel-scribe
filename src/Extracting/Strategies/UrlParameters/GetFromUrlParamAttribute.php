@@ -12,5 +12,5 @@ use Ipsocode\Scribe\Extracting\Strategies\GetParamsFromAttributeStrategy;
  */
 class GetFromUrlParamAttribute extends GetParamsFromAttributeStrategy
 {
-    protected static array $attributeNames = [UrlParam::class];
+    protected const array ATTRIBUTE_NAMES = [UrlParam::class];
 }

@@ -13,7 +13,7 @@ use Ipsocode\Scribe\Extracting\Strategies\PhpAttributeStrategy;
  */
 class GetFromHeaderAttribute extends PhpAttributeStrategy
 {
-    protected static array $attributeNames = [Header::class];
+    protected const array ATTRIBUTE_NAMES = [Header::class];
 
     protected function extractFromAttributes(
         ExtractedEndpointData $endpointData,

@@ -12,5 +12,5 @@ use Ipsocode\Scribe\Extracting\Strategies\GetParamsFromAttributeStrategy;
  */
 class GetFromQueryParamAttribute extends GetParamsFromAttributeStrategy
 {
-    protected static array $attributeNames = [QueryParam::class];
+    protected const array ATTRIBUTE_NAMES = [QueryParam::class];
 }

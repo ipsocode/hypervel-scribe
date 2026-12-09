@@ -87,26 +87,6 @@ class TestStateTest extends TestCase
         $this->assertSame('', $buffer->fetch());
     }
 
-    /**
-     * Static properties written only at their declaration (fixed lookup tables
-     * such as attribute-class registries or a CSS-color map), so they carry no
-     * worker-lifetime state and need no flushState() entry. Check that a
-     * property is never reassigned before adding it here.
-     *
-     * @var string[] "Class::$property" pairs
-     */
-    private const array IMMUTABLE_STATIC_ALLOWLIST = [
-        'Ipsocode\Scribe\Extracting\Strategies\PhpAttributeStrategy::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\QueryParameters\GetFromQueryParamAttribute::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\BodyParameters\GetFromBodyParamAttribute::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\Metadata\GetFromMetadataAttributes::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\Responses\UseResponseAttributes::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\ResponseFields\GetFromResponseFieldAttribute::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\Headers\GetFromHeaderAttribute::attributeNames',
-        'Ipsocode\Scribe\Extracting\Strategies\UrlParameters\GetFromUrlParamAttribute::attributeNames',
-        'Ipsocode\Scribe\Tools\WritingUtils::httpMethodToCssColour',
-    ];
-
     #[Test]
     public function flushStateResetsEveryClassThePackageOwns(): void
     {
@@ -127,7 +107,7 @@ class TestStateTest extends TestCase
     }
 
     #[Test]
-    public function everyMutableStaticPropertyDeclaredInSrcHasAFlushState(): void
+    public function everyStaticPropertyDeclaredInSrcHasAFlushState(): void
     {
         $srcDir = dirname(__DIR__, 3) . '/src';
         $iterator = new RecursiveIteratorIterator(
@@ -158,18 +138,13 @@ class TestStateTest extends TestCase
                     continue; // Only this class/trait's own declaration, not an inherited one.
                 }
 
-                $key = "{$fqcn}::{$property->getName()}";
-                if (in_array($key, self::IMMUTABLE_STATIC_ALLOWLIST, true)) {
-                    continue;
-                }
-
                 if (! method_exists($fqcn, 'flushState')) {
-                    $offenders[] = $key;
+                    $offenders[] = "{$fqcn}::{$property->getName()}";
                 }
             }
         }
 
-        $this->assertSame([], $offenders, 'Static property holder(s) without a flushState() (add one and register it in TestState, or add to IMMUTABLE_STATIC_ALLOWLIST if truly never reassigned): ' . implode(', ', $offenders));
+        $this->assertSame([], $offenders, 'Static property holder(s) without a flushState() (add one and register it in TestState, or make a value that is never reassigned a constant): ' . implode(', ', $offenders));
     }
 
     #[Test]

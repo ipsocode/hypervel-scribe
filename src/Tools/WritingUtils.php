@@ -11,7 +11,7 @@ use Symfony\Component\VarExporter\VarExporter;
 class WritingUtils
 {
     /** @var array<string, string> */
-    public static array $httpMethodToCssColour = [
+    public const array HTTP_METHOD_TO_CSS_COLOUR = [
         'GET' => 'green',
         'HEAD' => 'darkgreen',
         'POST' => 'black',

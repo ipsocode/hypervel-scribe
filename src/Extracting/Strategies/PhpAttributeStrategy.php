@@ -20,9 +20,11 @@ abstract class PhpAttributeStrategy extends Strategy
     use ParamHelpers;
 
     /**
-     * @var string[]
+     * The attribute classes this strategy reads. A subclass overrides it.
+     *
+     * @var list<class-string>
      */
-    protected static array $attributeNames = [];
+    protected const array ATTRIBUTE_NAMES = [];
 
     /**
      * @param array<string, mixed> $routeRules
@@ -44,21 +46,21 @@ abstract class PhpAttributeStrategy extends Strategy
     protected function getAttributes(ReflectionFunctionAbstract $method, ?ReflectionClass $class = null): array
     {
         /** @var array<int, T> $attributesOnMethod */
-        $attributesOnMethod = collect(static::$attributeNames)
+        $attributesOnMethod = collect(static::ATTRIBUTE_NAMES)
             ->flatMap(fn (string $name) => $method->getAttributes($name, ReflectionAttribute::IS_INSTANCEOF))
             ->map(fn (ReflectionAttribute $a) => $a->newInstance())->all();
 
         // Attributes on the method's FormRequest count too.
         if ($formRequestClass = $this->getFormRequestReflectionClass($method)) {
             /** @var array<int, T> $attributesOnFormRequest */
-            $attributesOnFormRequest = collect(static::$attributeNames)
+            $attributesOnFormRequest = collect(static::ATTRIBUTE_NAMES)
                 ->flatMap(fn (string $name) => $formRequestClass->getAttributes($name, ReflectionAttribute::IS_INSTANCEOF))
                 ->map(fn (ReflectionAttribute $a) => $a->newInstance())->all();
         }
 
         if ($class) {
             /** @var array<int, T> $attributesOnController */
-            $attributesOnController = collect(static::$attributeNames)
+            $attributesOnController = collect(static::ATTRIBUTE_NAMES)
                 ->flatMap(fn (string $name) => $class->getAttributes($name, ReflectionAttribute::IS_INSTANCEOF))
                 ->map(fn (ReflectionAttribute $a) => $a->newInstance())->all();
         }

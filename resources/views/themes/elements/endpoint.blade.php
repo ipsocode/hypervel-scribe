@@ -20,7 +20,7 @@
                 >
                     @foreach($endpoint->httpMethods as $method)
                         <div class="sl-text-lg sl-font-semibold sl-px-2.5 sl-py-1 sl-text-on-primary sl-rounded-lg"
-                             style="background-color: {{ \Ipsocode\Scribe\Tools\WritingUtils::$httpMethodToCssColour[$method] }};"
+                             style="background-color: {{ \Ipsocode\Scribe\Tools\WritingUtils::HTTP_METHOD_TO_CSS_COLOUR[$method] }};"
                         >
                             {{ $method }}
                         </div>
