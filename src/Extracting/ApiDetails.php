@@ -36,8 +36,8 @@ class ApiDetails
         bool $preserveUserChanges = true,
     ) {
         $this->markdownOutputPath = $paths->intermediateOutputPath(); // .scribe by default
-        $this->config = $config ?: new DocumentationConfig(config($paths->configName));
-        $this->baseUrl = $this->config->get('base_url') ?? config('app.url');
+        $this->config = $config ?: new DocumentationConfig(config()->array($paths->configName));
+        $this->baseUrl = $this->config->get('base_url') ?? config()->nullableString('app.url', null);
         $this->preserveUserChanges = $preserveUserChanges;
 
         $this->fileHashesTrackingFile = $this->markdownOutputPath . '/.filehashes';
@@ -170,7 +170,7 @@ class ApiDetails
                     [$filePath, $hash] = explode('=', $line);
 
                     return [$filePath => $hash];
-                })->toArray();
+                })->all();
         }
     }
 }

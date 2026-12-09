@@ -111,7 +111,7 @@ class UseApiResourceTags extends Strategy
 
     /**
      * @param DocBlockTag[] $tags
-     * @param array<string, string> $extra
+     * @param array<string, null|string> $extra
      * @return array{null|string, string[], string[], string[]}
      */
     protected function getClassToBeTransformedAndAttributes(array $tags, string $apiResourceClass, array $extra): array
@@ -146,7 +146,7 @@ class UseApiResourceTags extends Strategy
     }
 
     /**
-     * @return array{int, string, string, bool, array<string, string>}
+     * @return array{int, string, string, bool, array<string, null|string>}
      */
     private function getStatusCodeAndApiResourceClass(DocBlockTag $tag): array
     {
@@ -172,7 +172,7 @@ class UseApiResourceTags extends Strategy
             $description,
             $apiResourceClass,
             $isCollection,
-            collect($fields)->only(...static::apiResourceExtraFields())->toArray(),
+            collect($fields)->only(...static::apiResourceExtraFields())->all(),
         ];
     }
 

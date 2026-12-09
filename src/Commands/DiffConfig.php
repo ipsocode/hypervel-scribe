@@ -55,6 +55,7 @@ class DiffConfig extends Command
     public function handle(): int
     {
         $configName = (string) $this->option('config');
+        // @phpstan-ignore hypervel.untypedConfigRead (a missing or non-array config gets its own error below)
         $usersConfig = config($configName);
 
         if (! is_array($usersConfig)) {

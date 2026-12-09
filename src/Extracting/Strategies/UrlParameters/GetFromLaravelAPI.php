@@ -73,7 +73,7 @@ class GetFromLaravelAPI extends Strategy
                     return "The {$friendlyName} of the {$thing}.";
                 }
             };
-        })->toArray();
+        })->all();
 
         // /categories/{category} gives "The category."
         $strategies[] = function (string $url, string $paramName) {

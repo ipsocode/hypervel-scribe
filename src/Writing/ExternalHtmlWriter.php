@@ -48,7 +48,9 @@ class ExternalHtmlWriter extends HtmlWriter
         $scalarConfig = $this->config->get('external.scalar_config', []);
         $scalarConfig['url'] = $metadata['openapi_spec_url'];
 
-        $output = View::make("scribe::external.{$template}", [
+        /** @var view-string $view */
+        $view = "scribe::external.{$template}";
+        $output = View::make($view, [
             'metadata' => $metadata,
             'baseUrl' => $this->baseUrl,
             'tryItOut' => $this->config->get('try_it_out'),
@@ -77,7 +79,7 @@ class ExternalHtmlWriter extends HtmlWriter
         }
 
         return [
-            'title' => $this->config->get('title') ?: config('app.name', '') . ' Documentation',
+            'title' => $this->config->get('title') ?: config()->nullableString('app.name', '') . ' Documentation',
             'example_languages' => $this->config->get('example_languages'),
             'logo' => $this->config->get('logo') ?? false,
             'last_updated' => $this->getLastUpdated(),
