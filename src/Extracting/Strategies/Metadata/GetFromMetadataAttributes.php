@@ -23,7 +23,7 @@ class GetFromMetadataAttributes extends PhpAttributeStrategy
 {
     use ParamHelpers;
 
-    protected static array $attributeNames = [
+    protected const array ATTRIBUTE_NAMES = [
         Group::class,
         Subgroup::class,
         Endpoint::class,

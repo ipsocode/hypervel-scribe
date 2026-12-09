@@ -12,5 +12,5 @@ use Ipsocode\Scribe\Extracting\Strategies\GetParamsFromAttributeStrategy;
  */
 class GetFromBodyParamAttribute extends GetParamsFromAttributeStrategy
 {
-    protected static array $attributeNames = [BodyParam::class];
+    protected const array ATTRIBUTE_NAMES = [BodyParam::class];
 }

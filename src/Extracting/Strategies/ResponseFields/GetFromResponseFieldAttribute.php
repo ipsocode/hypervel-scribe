@@ -17,7 +17,7 @@ use ReflectionAttribute;
  */
 class GetFromResponseFieldAttribute extends PhpAttributeStrategy
 {
-    protected static array $attributeNames = [ResponseField::class];
+    protected const array ATTRIBUTE_NAMES = [ResponseField::class];
 
     protected function extractFromAttributes(
         ExtractedEndpointData $endpointData,

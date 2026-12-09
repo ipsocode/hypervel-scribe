@@ -29,7 +29,7 @@ class UseResponseAttributes extends PhpAttributeStrategy
     use InstantiatesExampleModels;
     use ParamHelpers;
 
-    protected static array $attributeNames = [
+    protected const array ATTRIBUTE_NAMES = [
         Response::class,
         ResponseFromFile::class,
         ResponseFromApiResource::class,
