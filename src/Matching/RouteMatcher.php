@@ -88,8 +88,9 @@ class RouteMatcher implements RouteMatcherInterface
         $excludes[] = 'scribe.*';
 
         // Exclude the MCP server's path too, since its GET and DELETE routes have no name.
+        // @phpstan-ignore hypervel.untypedConfigRead (any truthy value counts)
         if (config('scribe.mcp.enabled')) {
-            $excludes[] = ltrim(config('scribe.mcp.path'), '/');
+            $excludes[] = ltrim(config()->string('scribe.mcp.path'), '/');
         }
 
         // Exclude Telescope's routes when Telescope is installed.

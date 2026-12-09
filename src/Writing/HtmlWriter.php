@@ -31,9 +31,9 @@ class HtmlWriter
 
     public function __construct(?DocumentationConfig $config = null)
     {
-        $this->config = $config ?: new DocumentationConfig(config('scribe', []));
+        $this->config = $config ?: new DocumentationConfig(config()->array('scribe', []));
         $this->markdownParser = new MarkdownParser;
-        $baseUrl = $this->config->get('base_url') ?? config('app.url');
+        $baseUrl = $this->config->get('base_url') ?? config()->nullableString('app.url', null);
         $this->baseUrl = Str::contains($baseUrl, ['{{', '{!!', '@']) ? Blade::render($baseUrl) : $baseUrl;
         // '../docs/{asset}' works both through the app and from the index.html
         // file in the default public/docs, and Writer rewrites it for the hypervel
@@ -65,7 +65,9 @@ class HtmlWriter
         unset($group);
 
         $theme = $this->config->get('theme') ?? 'default';
-        $output = View::make("scribe::themes.{$theme}.index", [
+        /** @var view-string $view */
+        $view = "scribe::themes.{$theme}.index";
+        $output = View::make($view, [
             'metadata' => $this->getMetadata(),
             'baseUrl' => $this->baseUrl,
             'tryItOut' => $this->config->get('try_it_out'),
@@ -147,7 +149,7 @@ class HtmlWriter
         }
 
         return [
-            'title' => $this->config->get('title') ?: config('app.name', '') . ' Documentation',
+            'title' => $this->config->get('title') ?: config()->nullableString('app.name', '') . ' Documentation',
             'example_languages' => $this->config->get('example_languages'),
             'logo' => $this->config->get('logo') ?? false,
             'last_updated' => $this->getLastUpdated(),

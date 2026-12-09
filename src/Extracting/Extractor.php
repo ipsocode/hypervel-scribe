@@ -31,7 +31,7 @@ class Extractor
 
     public function __construct(?DocumentationConfig $config = null)
     {
-        $this->config = $config ?: new DocumentationConfig(config('scribe'));
+        $this->config = $config ?: new DocumentationConfig(config()->array('scribe'));
     }
 
     /**

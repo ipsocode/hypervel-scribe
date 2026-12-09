@@ -57,7 +57,7 @@ class ScribeServer extends Server
     {
         parent::__construct($transport);
 
-        $this->name = $config->get('scribe.title') ?: $config->string('app.name');
+        $this->name = $config->nullableString('scribe.title', null) ?: $config->string('app.name');
         $this->version = Scribe::version();
         $this->instructions = <<<'MARKDOWN'
             This server describes an API from its generated documentation. Search the endpoints first,

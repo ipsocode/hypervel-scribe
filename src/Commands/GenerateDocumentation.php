@@ -140,7 +140,8 @@ class GenerateDocumentation extends Command
         c::bootstrapOutput($this->output);
         c::setCommand($this);
 
-        $configName = $this->option('config');
+        $configName = (string) $this->option('config');
+        // @phpstan-ignore hypervel.untypedConfigRead (only whether the config exists is tested)
         if (! config($configName)) {
             throw new InvalidArgumentException("The specified config (config/{$configName}.php) doesn't exist.");
         }
@@ -152,14 +153,14 @@ class GenerateDocumentation extends Command
             : ".{$configName}";
         $this->paths = new PathConfig($configName, scribeDir: Utils::resolvePath($scribeDir));
 
-        $this->docConfig = new DocumentationConfig(config($this->paths->configName));
+        $this->docConfig = new DocumentationConfig(config()->array($this->paths->configName));
 
         // Also checked in the Writer, but extraction can take minutes, so a typo
         // in `type` is reported before it starts.
         $this->docConfig->assertTypeIsSupported();
 
         // Force the root URL so generated URLs, such as the Postman collection's, use it.
-        $baseUrl = $this->docConfig->get('base_url') ?? config('app.url');
+        $baseUrl = $this->docConfig->get('base_url') ?? config()->nullableString('app.url', null);
         URL::useOrigin($baseUrl);
 
         $this->forcing = $this->option('force');

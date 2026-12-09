@@ -30,7 +30,7 @@ class OpenAPISpecWriter
 
     public function __construct(?DocumentationConfig $config = null)
     {
-        $this->config = $config ?: new DocumentationConfig(config('scribe', []));
+        $this->config = $config ?: new DocumentationConfig(config()->array('scribe', []));
         $generators = [
             $this->isOpenApi31OrLater() ? Base31Generator::class : BaseGenerator::class,
             SecurityGenerator::class,

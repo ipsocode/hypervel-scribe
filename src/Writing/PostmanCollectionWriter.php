@@ -25,8 +25,8 @@ class PostmanCollectionWriter
 
     public function __construct(?DocumentationConfig $config = null)
     {
-        $this->config = $config ?: new DocumentationConfig(config('scribe', []));
-        $this->baseUrl = $this->config->get('base_url') ?: config('app.url');
+        $this->config = $config ?: new DocumentationConfig(config()->array('scribe', []));
+        $this->baseUrl = $this->config->get('base_url') ?: config()->nullableString('app.url', null);
     }
 
     /**
@@ -46,7 +46,7 @@ class PostmanCollectionWriter
                 ],
             ],
             'info' => [
-                'name' => $this->config->get('title') ?: config('app.name'),
+                'name' => $this->config->get('title') ?: config()->nullableString('app.name', null),
                 '_postman_id' => Uuid::uuid4()->toString(),
                 'description' => $this->config->get('description', ''),
                 'schema' => 'https://schema.getpostman.com/json/collection/v' . self::SPEC_VERSION . '/collection.json',
@@ -394,7 +394,7 @@ class PostmanCollectionWriter
                 'value' => $parameter->example,
                 'description' => $parameter->description,
             ];
-        })->values()->toArray();
+        })->values()->all();
 
         return $base;
     }
@@ -452,6 +452,6 @@ class PostmanCollectionWriter
                 'body' => $response->content,
                 'name' => $this->getResponseDescription($response),
             ];
-        })->toArray();
+        })->all();
     }
 }

@@ -41,13 +41,13 @@ class BaseGenerator extends OpenApiGenerator
         return array_merge($root, [
             'openapi' => $this->config->get('openapi.version', OpenAPISpecWriter::SPEC_VERSION),
             'info' => [
-                'title' => $this->config->get('title') ?: config('app.name', ''),
+                'title' => $this->config->get('title') ?: config()->nullableString('app.name', ''),
                 'description' => $this->config->get('description', ''),
                 'version' => '1.0.0',
             ],
             'servers' => [
                 [
-                    'url' => mb_rtrim($this->config->get('base_url') ?? config('app.url'), '/'),
+                    'url' => mb_rtrim($this->config->get('base_url') ?? config()->nullableString('app.url', null), '/'),
                 ],
             ],
             'tags' => array_values(array_map(function (array $group) {

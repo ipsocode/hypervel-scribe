@@ -45,8 +45,8 @@ class GetAuthenticationTool extends Tool
                 'schemes' => (object) $security['schemes'],
                 'requirements' => $security['requirements'],
                 'servers' => $this->document->servers(),
-                'instructions' => $authenticated ? $this->config->get('scribe.auth.extra_info') ?? '' : '',
-                'placeholder' => $authenticated ? $this->config->get('scribe.auth.placeholder') ?? '' : '',
+                'instructions' => $authenticated ? $this->config->nullableString('scribe.auth.extra_info', null) ?? '' : '',
+                'placeholder' => $authenticated ? $this->config->nullableString('scribe.auth.placeholder', null) ?? '' : '',
             ]);
         });
     }
