@@ -77,7 +77,6 @@ class GetFromFormRequestBase extends Strategy
         if (method_exists($formRequest, 'validator')) {
             $validationFactory = app(ValidationFactory::class);
 
-            // @phpstan-ignore argument.type (a list entry matches no parameter name; the container resolves validator()'s factory by its type)
             $validator = app()->call([$formRequest, 'validator'], [$validationFactory]);
 
             // getRules() has already expanded wildcards against the (empty) data, which
